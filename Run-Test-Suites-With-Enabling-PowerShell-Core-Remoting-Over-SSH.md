@@ -16,7 +16,7 @@
 
 ## Overview
 
-.NET Core version of Windows Protocol Test Suites currently can run on Windows and Linux, and we publish [.NET Core FileServer TestSuite](./Run-.NET-Core-File-Server-Test-Suite-on-Cross-Platforms.md) at present.
+.NET Core version of Windows Protocol Test Suites currently can run on Windows and Linux, and we publish [.NET Core FileServer TestSuite](./Run-.NET-Core-File-Server-Test-Suite-on-Cross-Platforms.md),[.NET Core RDPClient TestSuite](./Run-.NET-Core-RDP-Client-Test-Suite-on-Cross-Platforms.md) and [.NET Core RDPServer TestSuite](./Run-.NET-Core-RDP-Server-Test-Suite-on-Cross-Platforms.md) at present.
 
 This guide will show you how to enable [PowerShell Core remoting over SSH](https://docs.microsoft.com/en-us/powershell/scripting/learn/remoting/ssh-remoting-in-powershell-core?view=powershell-7.1).
 
@@ -28,11 +28,21 @@ Refer to [Prerequisites](https://github.com/microsoft/WindowsProtocolTestSuites#
 
 The graph below shows the testing environment used in this guide.
 
-![Testing environment](./images/pwsh-over-ssh-env.png)
+![Testing environment for Linux driver](./images/pwsh-over-ssh-win-env.png)
+
+![Testing environment for Windows driver](./images/pwsh-over-ssh-linux-env.png)
 
 `SUT` is the machine to be tested against the test suite, and it acts as SSH server and supports PowerShell remoting.
 
-The test suite runs on the Linux machine `LinuxDriver` and the Windows driver machine `WinDriver`, and the driver acts as SSH client, and the driver and SUT user we use in this guide called `prototest`.
+The test suite runs on the Linux machine `LinuxDriver` or the Windows driver machine `WinDriver`, and the driver acts as SSH client, and the driver and SUT user we use in this guide called `prototest`.
+
+**Note:**
+
+1. In this guide, the users on both driver and SUT are called "prototest".  It's fine to use different users on driver machine and SUT. You can use your current users in the driver and SUT.
+The only restriction is that, to make sure the SUT user's 'authorized_keys' file under `.ssh` home directory is copied from your LinuxDriver or WinDriver user's id_rsa.pub under `.ssh` home directory.
+The 'authorized_keys' file and SSH keys are the keys which you will use in [Setup SSH keys on driver machine](#setup-ssh-keys-on-driver-machine), and they are required for SSH authentication and authorization.
+
+2. If you have many id_rsa.pub from multiple machines or users, append authorized_keys file mentioned in note 1.
 
 ## Setup PowerShell Core
 
