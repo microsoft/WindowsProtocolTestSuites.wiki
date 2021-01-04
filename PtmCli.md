@@ -14,6 +14,7 @@ dotnet PTMCli.dll <-p|--profile profilePath>
            [-s|--selected] [--categories categories]
            [-r|--report reportFile] [--outcome pass,fail,inconclusive]
            [-f|--format format]
+           [-d|--debug]
            [--help]
            [--version]
 ```
@@ -61,6 +62,10 @@ Value should be separated by comma or space.
 Valid values are: `pass`, `fail`, `inconclusive`.
 
 Default value is `pass,fail,inconclusive`.
+
+### -d|--debug
+
+When specified, PTMCli debugging is enabled. The log file can be found under the current directory where you run PTMCli.
 
 ### --help
 
