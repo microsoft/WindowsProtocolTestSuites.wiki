@@ -74,7 +74,7 @@ docker run \
   -v /path/of/ptfconfig:/data/rdpserver \
   -e Filter="'TestCategory=BVT&TestCategory=RDPBCGR'" \
   -e DryRun="" \
-  -i mcr.microsoft.com/windowsprotocoltestsuites:rdpserver \
+  -i mcr.microsoft.com/windowsprotocoltestsuites:rdpserver
 ```
 
 To run the windows protocol test suites image for `rdpclient`:
