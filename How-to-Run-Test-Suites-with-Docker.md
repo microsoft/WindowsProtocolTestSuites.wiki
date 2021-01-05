@@ -72,9 +72,9 @@ docker run \
   --hostname <hostname> \
   --network host \
   -v /path/of/ptfconfig:/data/rdpserver \
-  -i mcr.microsoft.com/windowsprotocoltestsuites:rdpserver \
   -e Filter="'TestCategory=BVT&TestCategory=RDPBCGR'" \
-  -e DryRun=""
+  -e DryRun="" \
+  -i mcr.microsoft.com/windowsprotocoltestsuites:rdpserver \
 ```
 
 To run the windows protocol test suites image for `rdpclient`:
@@ -84,9 +84,9 @@ docker run \
   --hostname <hostIPAddress> \
   --network host \
   -v /path/of/ptfconfigAndcert:/data/rdpclient \
-  -i mcr.microsoft.com/windowsprotocoltestsuites:rdpclient \
   -e Filter="'TestCategory=BVT&TestCategory=RDPBCGR'" \
-  -e DryRun=""
+  -e DryRun="" \
+  -i mcr.microsoft.com/windowsprotocoltestsuites:rdpclient
 ```
 
 When the test suites run finished, the result file with trx format will be generated under the location /path/of/ptfconfig
