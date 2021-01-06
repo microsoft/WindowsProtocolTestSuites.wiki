@@ -9,13 +9,13 @@ You need to install docker on your platform, go to the [Get Docker][] for help.
 
 - `fileserver`: The fileserver test suite image.
   - Ubuntu 20.04 for Linux
-  - `docker pull mcr.microsoft.com/windowsprotocoltestsuites:fileserver`
+  - `sudo docker pull mcr.microsoft.com/windowsprotocoltestsuites:fileserver`
 - `rdpserver`: The rdpserver test suite image.
   - Ubuntu 20.04 for Linux
-  - `docker pull mcr.microsoft.com/windowsprotocoltestsuites:rdpserver`
+  - `sudo docker pull mcr.microsoft.com/windowsprotocoltestsuites:rdpserver`
 - `rdpclient`: The rdpclient test suite image.
   - Ubuntu 20.04 for Linux
-  - `docker pull mcr.microsoft.com/windowsprotocoltestsuites:rdpclient`
+  - `sudo docker pull mcr.microsoft.com/windowsprotocoltestsuites:rdpclient`
 
 # About the Image
 
@@ -40,7 +40,7 @@ To run the `fileserver` image, you need to mount a folder with [fileserver ptfco
 To run the windows protocol test suites image for `fileserver`:
 
 ```
-docker run \
+sudo docker run \
   --hostname <hostname> \
   --network host \
   -v /path/of/ptfconfig:/data/fileserver \
@@ -68,7 +68,7 @@ To run the `rdpserver` or `rdpclient` image, you need to mount a folder with [rd
 To run the windows protocol test suites image for `rdpserver`:
 
 ```
-docker run \
+sudo docker run \
   --hostname <hostname> \
   --network host \
   -v /path/of/ptfconfig:/data/rdpserver \
@@ -80,7 +80,7 @@ docker run \
 To run the windows protocol test suites image for `rdpclient`:
 
 ```
-docker run \
+sudo docker run \
   --hostname <hostIPAddress> \
   --network host \
   -v /path/of/ptfconfigAndcert:/data/rdpclient \
