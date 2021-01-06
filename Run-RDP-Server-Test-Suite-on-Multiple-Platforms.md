@@ -47,7 +47,7 @@ On a Windows machine, install the dependent software following: https://github.c
 
 Then install the latest released RDP Server test suite by downloading and extracting the zip file https://github.com/microsoft/WindowsProtocolTestSuites/releases to local drive.
 
-You can use the Protocol Test Manager to run test suite. More details about how to run test suite with PTM, please check the File Server SMB2 Test Suite Lab Tutorial: https://github.com/microsoft/WindowsProtocolTestSuites/blob/main/Doc/File%20Server%20SMB2%20Test%20Suite%20Lab%20Tutorial_v2.pdf
+You can use the Protocol Test Manager to run test suite. More details about how to run test suite with PTM, please check the RDP Server User Guide: https://github.com/microsoft/WindowsProtocolTestSuites/blob/ptm%404.20.9.0/TestSuites/RDP/Client/docs/RDP_ClientUserGuide.md
 
 
 ### Setup a Linux Machine to run test suite
