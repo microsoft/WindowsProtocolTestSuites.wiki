@@ -12,11 +12,11 @@
 * [Get RDP Client test suite binaries](#Get-RDP-Client-test-suite-binaries)
 * [Run test suite](#Run-test-suite)
 
-    * [Run test suite by `PTM` on Windows](#Run-test-suite-by-`PTM`-on-Windows)
-    * [Run test suite by `dotnet test`](#Run-test-suite-by-`dotnet-test`)
+    * [Run test suite by `PTM` on Windows](#Run-test-suite-by-PTM-on-Windows)
+    * [Run test suite by `dotnet test`](#Run-test-suite-by-dotnet-test)
     * [Run test suite by script](#Run-test-suite-by-script)
-    * [Run test suite by `PTMCli`](#Run-test-suite-by-`PTMCli`)
-    * [Run test suite by `docker`](#Run-test-suite-by-`docker`)
+    * [Run test suite by `PTMCli`](#Run-test-suite-by-PTMCli)
+    * [Run test suite by `docker`](#Run-test-suite-by-docker)
 
 
 # Test Environment Architecture
