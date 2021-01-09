@@ -161,7 +161,7 @@ There are 2 ways to get RDP Client test suite binaries:
 
    You can add `-s` in the command to only run your selected test cases
 
-   ```sudo dotnet PTMCli.dll -p ./test.ptm -t C:\RDP-TestSuite-ClientEP -s```
+   ```dotnet PTMCli.dll -p ./test.ptm -t C:\RDP-TestSuite-ClientEP -s```
 
    For more details about how to run test cases by PTMCli, please refer to this [link](https://github.com/microsoft/WindowsProtocolTestSuites/wiki/PtmCli).
 
