@@ -24,6 +24,9 @@ This guide will show you how to enable [PowerShell Core remoting over SSH](https
 
 Refer to [Prerequisites](https://github.com/microsoft/WindowsProtocolTestSuites#prerequisites)
 
+1. [PowerShell Core](https://github.com/PowerShell/PowerShell/releases)
+   PowerShell Core only needs to be installed on SUT box, and it needn't to be installed on driver box.
+
 ## Testing Environment
 
 The graph below shows the testing environment used in this guide.
