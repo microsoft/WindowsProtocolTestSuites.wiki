@@ -1,9 +1,12 @@
-Protocol Test Manager has a command line interface **PTMCli** for you to use in automation.
+# PTMCli
 
-It can be run on multiple operating systems: Windows, Linux and macOS.
+PTMCli is a command-line tool for test automation of the Protocol Test Manager. It supports multiple operating systems including Windows, Linux and macOS.
 
-Download PTMCli.zip/PTMCli.tar.gz and then extract it to your specified folder.
-PTMCli.dll is inside the package.
+## Install
+
+- Download and install [.NET 5.0](https://dotnet.microsoft.com/download/dotnet/5.0) for your platform.
+
+- Download PTMCli.zip/PTMCli.tar.gz from the [Releases](https://github.com/microsoft/WindowsProtocolTestSuites/releases) page and extract the archive.
 
 ## Syntax
 
