@@ -21,10 +21,21 @@ dotnet PTMService.dll
 ```
 to start the service.
 
-Navigate your browser to [https://localhost:5001/](https://localhost:5001/) and ignore any certificate errors.
+Open your browser and go to [https://localhost:5001/](https://localhost:5001/) to access PTMService. Ignore any certificate errors.
 
 ## Usage
 
-- Go to the Management tab and upload a test suite.
-- Go to the Run TestSuite tab and select the test suite, then add a configuration for the test run.
-- Run the test suite after you've created a configuration (either manually or using auto-detection)
+- Go to the Management tab.
+![PTMService Management tab](./images/ptmservice-management.png)
+
+- Upload a test suite. You could either download released test suite zips from the [Releases](https://github.com/microsoft/WindowsProtocolTestSuites/releases) page or compile the test suite from source.
+
+- Go to the Run TestSuite tab and select the test suite you just added.
+![Select the test suite to run](./images/ptmservice-run-test-suite-select.png)
+
+- Add a configuration for the test suite. A configuration contains the metadata required for a test run, e.g. hostnames, credentials, test cases selected, etc.
+![Add a configuration](./images/ptmservice-add-configuration.png)
+
+- Edit the configuration. There are three ways to initialize a configuration: by auto-detection using PTMService itself, by manual configuration, or by loading a pre-existing profile.
+
+- Run the test suite using the configuration that you've just created.
