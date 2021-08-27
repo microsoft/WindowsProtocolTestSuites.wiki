@@ -21,7 +21,7 @@ dotnet PTMService.dll
 ```
 to start the service.
 
-Open your browser and go to [https://localhost:5001/](https://localhost:5001/) to access PTMService. Ignore any certificate errors.
+Open your browser (Internet Explorer 11 is not supported) and go to [https://localhost:5001/](https://localhost:5001/) to access PTMService. Ignore any certificate errors.
 
 ## Usage
 
