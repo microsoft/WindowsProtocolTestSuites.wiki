@@ -15,13 +15,19 @@ powershell .\install.ps1
 
 ## Running
 
-We recommend running PTMService in-place. Launch your shell in the extracted PTMService folder and run
+We recommend running PTMService in-place. On Windows and macOS, you may need to set up .NET dev certificates first:
+```
+dotnet dev-certs https
+dotnet dev-certs https --trust
+```
+
+Launch your shell in the extracted PTMService folder and run
 ```
 dotnet PTMService.dll
 ```
 to start the service.
 
-Open your browser (Internet Explorer 11 is not supported) and go to [https://localhost:5001/](https://localhost:5001/) to access PTMService. Ignore any certificate errors.
+Open your browser (Internet Explorer 11 is not supported) and go to [https://localhost:5001/](https://localhost:5001/) to access PTMService. Ignore any certificate errors that may occur.
 
 ## Usage
 
