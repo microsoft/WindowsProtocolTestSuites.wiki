@@ -10,13 +10,14 @@ PTMCli is a command-line tool for test automation of the Protocol Test Manager. 
 
 ## Syntax
 
-```
+```batch
 cd <the folder that contains the extracted files>
 dotnet PTMCli.dll <-p|--profile profilePath>
-           <-t|--testsuite testsuitePath>
-           [-s|--selected] [--categories categories]
-           [-r|--report reportFile] [--outcome pass,fail,inconclusive]
-           [-f|--format format]
+           <-t|--testsuite testSuitePath>
+           [-s|--selected] [--filter filterExpression]
+           [--config overriddenProperties]
+           [-r|--report reportFile] [-f|--format plain,json,xunit]
+           [--outcome pass,fail,inconclusive]
            [-d|--debug]
            [--help]
            [--version]
@@ -30,7 +31,7 @@ Specifies the path of the test profile to run.
 
 To get a valid profile. You need to export one from PTM GUI. See [Export Test Profile](#export-test-profile) section.
 
-### -t|--testsuite testsuitePath
+### -t|--testsuite testSuitePath
 
 Specifies the path of the test suite to run.
 
@@ -38,17 +39,25 @@ Specifies the path of the test suite to run.
 
 When specified, only the selected test cases will be executed. Otherwise, all the test cases in the profile will be executed.
 
-### --categories categories
+### --filter filterExpression
 
-Specifies the categories of test cases to run. This parameter overrides the test cases in profile.
+Specifies the filter expression of test cases to run. This parameter overrides the test cases in profile.
 
-Value should be separated by comma or space.
+See [Run selected unit tests](https://docs.microsoft.com/en-us/dotnet/core/testing/selective-unit-tests?pivots=mstest) for how to construct a valid filter expression.
+
+### --config overriddenProperties
+
+Specifies the configuration items which will override the values in profile.
+
+Each configuration should be in format {property_name}={property_value}, and multiple items should be separated by whitespace.
+
+For example: --config "RDP.ServerPort=3389" "RDP.Security.Protocol=TLS"
 
 ### -r|--report reportFile
 
 Specifies the result file which will be written to. If not specified, test results will be written to stdout.
 
-### -f|--format format
+### -f|--format plain,json,xunit
 
 Specifies the report format.
 
@@ -56,7 +65,7 @@ Valid values are: `plain`, `json`, `xunit`.
 
 Default value is `plain`.
 
-### --outcome outcome
+### --outcome pass,fail,inconclusive
 
 Specifies the outcome of the test cases to be included in the report file.
 
@@ -102,7 +111,7 @@ PTMCli supports multi-instance, meaning that you can run multiple PTMCli at the 
 
 For example, open two Console windows on Windows OS, and execute the commands below in each window.
 
-```
+```batch
 dotnet PTMCli.dll -p C:\test1.ptm -t C:\FileServer-TestSuite-ServerEP
 dotnet PTMCli.dll -p C:\test2.ptm -t C:\FileServer-TestSuite-ServerEP
 ```
