@@ -23,7 +23,7 @@ dotnet dev-certs https
 dotnet dev-certs https --trust
 ```
 
-Launch your shell in the extracted PTMService folder and run
+Launch your shell in the extracted PTMService folder (by default is C:\PTMService) and run
 
 ```batch
 dotnet PTMService.dll
