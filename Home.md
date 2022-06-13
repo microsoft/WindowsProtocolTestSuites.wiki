@@ -1,3 +1,4 @@
+
 # Overview
 
 [Introduction to Windows Protocol Test Suites](https://github.com/Microsoft/WindowsProtocolTestSuites/blob/main/README.md)
@@ -5,21 +6,24 @@
 [How to Contribute](https://github.com/Microsoft/WindowsProtocolTestSuites/blob/main/CONTRIBUTING.md)
 
 # Documentation
+
 All the documents of the test suites contained in this repo are listed below:
 
 ## File Server
+
 [Test Design Spec](https://github.com/Microsoft/WindowsProtocolTestSuites/blob/main/TestSuites/FileServer/docs/FileServerTestDesignSpecification.md)
 
 [User Guide](https://github.com/Microsoft/WindowsProtocolTestSuites/blob/main/TestSuites/FileServer/docs/FileServerUserGuide.md)
 
 ## RDP Client
+
 [Test Design Spec](https://github.com/Microsoft/WindowsProtocolTestSuites/blob/main/TestSuites/RDP/Client/docs/RDP_Overview_ClientTestDesignSpecification.md)
 
 [User Guide](https://github.com/Microsoft/WindowsProtocolTestSuites/blob/main/TestSuites/RDP/Client/docs/RDP_ClientUserGuide.md)
 
 ## Downloads of pre-compiled and non-open source test suites
 
-[Download all released testuites](https://github.com/Microsoft/WindowsProtocolTestSuites/releases)
+[Download all released test suites](https://github.com/Microsoft/WindowsProtocolTestSuites/releases)
 
 # References
 

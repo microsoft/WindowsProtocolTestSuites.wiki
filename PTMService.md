@@ -4,27 +4,31 @@ PTMService is a cross-platform, web-based application for managing and running W
 
 ## Install
 
-- Download and install [.NET 5.0](https://dotnet.microsoft.com/download/dotnet/5.0) for your platform.
+- Download and install [.NET 6.0](https://dotnet.microsoft.com/download/dotnet/6.0) for your platform.
 
 - Download PTMService.zip/PTMService.tar.gz from the [Releases](https://github.com/microsoft/WindowsProtocolTestSuites/releases) page and extract the archive.
 
 - Optionally, if you want to add a desktop icon shortcut for PTMService on Windows and install PTMService into a different directory, you may run the `install.ps1` powershell script:
-```
+
+```batch
 powershell .\install.ps1
 ```
 
 ## Running
 
 We recommend running PTMService in-place. On Windows and macOS, you may need to set up .NET dev certificates first:
-```
+
+```batch
 dotnet dev-certs https
 dotnet dev-certs https --trust
 ```
 
 Launch your shell in the extracted PTMService folder and run
-```
+
+```batch
 dotnet PTMService.dll
 ```
+
 to start the service.
 
 Open your browser (Internet Explorer 11 is not supported) and go to [https://localhost:5001/](https://localhost:5001/) to access PTMService. Ignore any certificate errors that may occur.

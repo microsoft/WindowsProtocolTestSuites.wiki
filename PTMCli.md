@@ -4,7 +4,7 @@ PTMCli is a command-line tool for test automation of the Protocol Test Manager. 
 
 ## Install
 
-- Download and install [.NET 5.0](https://dotnet.microsoft.com/download/dotnet/5.0) for your platform.
+- Download and install [.NET 6.0](https://dotnet.microsoft.com/download/dotnet/6.0) for your platform.
 
 - Download PTMCli.zip/PTMCli.tar.gz from the [Releases](https://github.com/microsoft/WindowsProtocolTestSuites/releases) page and extract the archive.
 

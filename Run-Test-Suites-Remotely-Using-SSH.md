@@ -1,17 +1,18 @@
 ## Table of Contents
 
-* [Overview](#overview)
-* [Prerequisites](#prerequisites)
-* [Testing Environment](#testing-environment)
-* [Setup SSH Connection](#setup-ssh-connection)
-    * [Install OpenSSH Server](#install-openssh-server)
-    * [Configure SSH Server](#configure-ssh-server)
-    * [Generate SSH keys](#generate-ssh-keys)
-    * [Test Connectivity](#test-connectivity)
-* [Remotely Trigger Test Suite](#remotely-trigger-test-suite)
-    * [Register a Scheduled Task](#register-a-scheduled-task)
-    * [Schedule the Task](#schedule-the-task)
-    * [Query Task Status](#query-task-status)
+- [Table of Contents](#table-of-contents)
+- [Overview](#overview)
+- [Prerequisites](#prerequisites)
+- [Testing Environment](#testing-environment)
+- [Setup SSH Connection](#setup-ssh-connection)
+  - [Install OpenSSH Server](#install-openssh-server)
+  - [Configure SSH Server](#configure-ssh-server)
+  - [Setup SSH keys](#setup-ssh-keys)
+  - [Test Connectivity](#test-connectivity)
+- [Remotely Trigger Test Suite](#remotely-trigger-test-suite)
+  - [Register a Scheduled Task](#register-a-scheduled-task)
+  - [Schedule the Task](#schedule-the-task)
+  - [Query Task Status](#query-task-status)
 
 ## Overview
 
@@ -40,7 +41,7 @@ The test suite runs on the Windows machine `WPTS`, and the user we use in this g
 
 ### Install OpenSSH Server
 
-* Windows 10 Fall Creators Update and Later
+- Windows 10 Fall Creators Update and Later
 
 Since Fall Creators Update (10.0.16299), you can install OpenSSH in Windows as an optional feature.
 
@@ -50,19 +51,19 @@ In PowerShell, run:
 Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 ```
 
-* Windows 10 Creators Update and Earlier
+- Windows 10 Creators Update and Earlier
 
 Get the zip file from [GitHub](https://github.com/PowerShell/Win32-OpenSSH/releases), extract it.
 
 ### Configure SSH Server
 
-The sshd configuration file is located at `%programdata%\ssh\sshd_config`, by default, it is `C:\ProgramData\ssh\sshd_config`.
+The sshd configuration file is located at `%ProgramData%\ssh\sshd_config`, by default, it is `C:\ProgramData\ssh\sshd_config`.
 
 Edit the file:
 
 Enable key authentication:
 
-    PubkeyAuthentication yes
+```PubkeyAuthentication yes```
 
 After editing the SSH server configuration file, restart the sshd service.
 
@@ -70,24 +71,24 @@ After editing the SSH server configuration file, restart the sshd service.
 
 1. Generate a new SSH key on Linux machine
 
-Open terminal, and invoke `ssh-keygen` to generate the key. The generated keys are located in `~/.ssh/` directory.
+    Open terminal, and invoke `ssh-keygen` to generate the key. The generated keys are located in `~/.ssh/` directory.
 
 2. Copy the public key to Windows
 
-Use the following command to copy SSH key:
+    Use the following command to copy SSH key:
 
-```sh
-$ ssh-copy-id prototest@WPTS
-```
+    ```bash
+    ssh-copy-id prototest@WPTS
+    ```
 
-This will grant access by adding the public key to the `%HOME%\.ssh\authorized_keys` file on Windows.
+    This will grant access by adding the public key to the `%HOME%\.ssh\authorized_keys` file on Windows.
 
 ### Test Connectivity
 
 Once the key has been copied, you are able to use public key authentication to login to the Windows machine from the Linux machine. You can verify the connectivity using SSH.
 
-```sh
-$ ssh prototest@WPTS
+```bash
+ssh prototest@WPTS
 ```
 
 This should succeed and you are now in a Windows shell.
@@ -98,10 +99,10 @@ Since there will be some popup windows showing detailed testing log, running tes
 
 ### Register a Scheduled Task
 
-First, regesiter a scheduled task.
+First, register a scheduled task.
 
-```
-schtasks /Create /TN ProtoTest /TR "'C:\Program Files\Protocol Test Manager\bin\PtmCli.exe' -p C:\ProtoTest\automation.ptm -r C:\ProtoTest\result.txt" /SC ONCE /SD 01/01/2000 /ST 00:00
+```batch
+schtasks /Create /TN ProtoTest /TR "'C:\Program Files\Protocol Test Manager\bin\PTMCli.exe' -p C:\ProtoTest\automation.ptm -r C:\ProtoTest\result.txt" /SC ONCE /SD 01/01/2000 /ST 00:00
 ```
 
 `/TN` specifies the task name. `/TR` specifies the command to run. Here we use the test profile located at `C:\ProtoTest\automation.ptm` and the final results will write to `C:\ProtoTest\result.txt`. To create a scheduled task, a scheduled time must be set. `/SC` and `/ST` set the time when the task will be invoked. Here we only want to trigger the test manually, as a result we set a time in the past so that the task will not be automatically triggered.
@@ -110,7 +111,7 @@ schtasks /Create /TN ProtoTest /TR "'C:\Program Files\Protocol Test Manager\bin\
 
 You can run the following commands on the Linux machine.
 
-```ssh
+```batch
 ssh prototest@WPTS schtasks.exe /Run /TN ProtoTest
 ```
 
@@ -122,13 +123,13 @@ Now the test suite will be running on the Windows machine.
 
 You can use the following script to query whether the task is still running or it has already finished.
 
-```ssh
+```batch
 ssh prototest@WPTS schtasks.exe /Query /TN ProtoTest
 ```
 
 You will get the output like below:
 
-```
+```txt
 Folder: \
 TaskName                                 Next Run Time          Status         
 ======================================== ====================== ===============
